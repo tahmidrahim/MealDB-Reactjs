@@ -1,59 +1,27 @@
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const App = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [login, setLogin] = useState(false);
+  const [data, setData] = useState([]);
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    setLogin(true);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((res) => res.json())
+      .then((data) => {
+        setData(data);
+      });
+  }, []);
 
-    setTimeout(() => {
-      setLogin(false);
-    }, 3000);
-  };
+  console.log("Data fetching");
 
   return (
-    <>
-      <form className="p-14 bg-gray-300 m-5 rounded-2xl" onSubmit={handleLogin}>
-        <div className="text-center p-5">
-          <label className="block mb-1 font-bold">Name :</label>
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            type="text"
-            placeholder="Enter your name"
-            className="border-black border-2 rounded-md p-2 w-full max-w-xs"
-          />
-        </div>
-
-        <div className="text-center ">
-          <label className="block mb-1 font-bold">Email :</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your Email"
-            className="border-black border-2 rounded-md p-2 w-full max-w-xs mb-8"
-          />
-        </div>
-        <button
-          type="submit"
-          className="block mx-auto px-4 py-2 bg-blue-500 text-white rounded"
-        >
-          Login
-        </button>
-      </form>
-
-      {login && (
-        <div className="text-center p-14 bg-red-600 m-5 rounded-2xl">
-          <h1>User Login</h1> <br />
-          <p>{name}</p>
-          <p>{email}</p>
-        </div>
-      )}
-    </>
+    <div>
+      <h1 className="text-center m-5 font-bold">UserName's</h1> <hr />
+      {data.map((user, index) => (
+        <li key={index} className="list-none p-5">
+          {user.id}. {user.name}
+        </li>
+      ))}
+    </div>
   );
 };
 
