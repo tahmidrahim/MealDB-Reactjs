@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useEffect, useState } from "react";
 import Card from "./components/Card";
 
@@ -40,6 +41,31 @@ const App = () => {
           <Card key={index} meal={meal} />
         ))}
       </div>
+=======
+import React, { useEffect, useState } from "react";
+
+const App = () => {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((res) => res.json())
+      .then((data) => {
+        setData(data);
+      });
+  }, []);
+
+  console.log("Data fetching");
+
+  return (
+    <div>
+      <h1 className="text-center m-5 font-bold">UserName's</h1> <hr />
+      {data.map((user, index) => (
+        <li key={index} className="list-none p-5">
+          {user.id}. {user.name}
+        </li>
+      ))}
+>>>>>>> 9d3d5bb35cd2bbaa45b105ebb815aa3f2db2d52b
     </div>
   );
 };
