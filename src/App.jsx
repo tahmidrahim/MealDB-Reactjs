@@ -1,59 +1,46 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Card from "./components/Card";
 
 const App = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [login, setLogin] = useState(false);
+  const [meals, setMeals] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    setLogin(true);
-
-    setTimeout(() => {
-      setLogin(false);
-    }, 3000);
-  };
+  useEffect(() => {
+    fetch("https://www.themealdb.com/api/json/v1/1/categories.php")
+      .then((res) => res.json())
+      .then((data) => {
+        setMeals(data.categories);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
 
   return (
-    <>
-      <form className="p-14 bg-gray-300 m-5 rounded-2xl" onSubmit={handleLogin}>
-        <div className="text-center p-5">
-          <label className="block mb-1 font-bold">Name :</label>
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            type="text"
-            placeholder="Enter your name"
-            className="border-black border-2 rounded-md p-2 w-full max-w-xs"
-          />
-        </div>
+    <div className="min-h-screen bg-gray-100 p-6">
+      <h1 className="text-3xl font-bold text-center mb-6 text-gray-800">
+        MealDB React App
+      </h1>
 
-        <div className="text-center ">
-          <label className="block mb-1 font-bold">Email :</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your Email"
-            className="border-black border-2 rounded-md p-2 w-full max-w-xs mb-8"
-          />
-        </div>
-        <button
-          type="submit"
-          className="block mx-auto px-4 py-2 bg-blue-500 text-white rounded"
-        >
-          Login
-        </button>
-      </form>
-
-      {login && (
-        <div className="text-center p-14 bg-red-600 m-5 rounded-2xl">
-          <h1>User Login</h1> <br />
-          <p>{name}</p>
-          <p>{email}</p>
-        </div>
+      {loading && (
+        <p className="text-center text-2xl text-blue-700">Loading...</p>
       )}
-    </>
+      {error && (
+        <p className="text-center text-2xl text-red-500">
+          Something Went Wrong!!!
+        </p>
+      )}
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        {meals.map((meal, index) => (
+          <Card key={index} meal={meal} />
+        ))}
+      </div>
+    </div>
   );
 };
 
